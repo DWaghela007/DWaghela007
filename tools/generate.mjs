@@ -393,6 +393,80 @@ ${runEls}
     body);
 }
 
+// ─────────────────────── TEST GARDEN PROJECT ───────────────────────
+function flower(cx, ground, h, colour, kind, i) {
+  const top = ground - h;
+  const stemCol = kind === "failed" ? "#6e683e" : "#3f8f5a";
+  let head = "";
+  const petals = (col, r = 11) => Array.from({ length: 6 }, (_, k) => {
+    const a = (k * 60 * Math.PI) / 180;
+    return `<ellipse cx="${(cx + Math.cos(a) * r * 0.95).toFixed(1)}" cy="${(top + Math.sin(a) * r * 0.95).toFixed(1)}" rx="${(r * 0.75).toFixed(1)}" ry="${(r * 0.42).toFixed(1)}" transform="rotate(${k * 60} ${(cx + Math.cos(a) * r * 0.95).toFixed(1)} ${(top + Math.sin(a) * r * 0.95).toFixed(1)})" fill="${col}"/>`;
+  }).join("") + `<circle cx="${cx}" cy="${top}" r="${r * 0.45}" fill="#ffcf70"/>`;
+  if (kind === "passed") head = petals(colour);
+  if (kind === "flaky") head = `<g class="flick">${petals(colour)}</g><circle cx="${cx}" cy="${top}" r="20" fill="none" stroke="${C.accent}" stroke-width="1.6" stroke-dasharray="5 6" class="spin"/>`;
+  if (kind === "known") head = petals("#f3efe8") + `<circle cx="${cx + 9}" cy="${top - 6}" r="4.6" fill="#e5383b"/><circle cx="${cx + 9}" cy="${top - 10}" r="2.4" fill="#0e0c0c"/><circle cx="${cx + 7.4}" cy="${top - 5}" r="1" fill="#0e0c0c"/><circle cx="${cx + 10.8}" cy="${top - 5}" r="1" fill="#0e0c0c"/>`;
+  if (kind === "skipped") head = `<ellipse cx="${cx}" cy="${top - 4}" rx="3.8" ry="7.5" fill="#608068"/>`;
+  if (kind === "failed") {
+    const hx = cx + h * 0.45, hy = ground - h * 0.55;
+    return `<g>
+      <path d="M${cx} ${ground} Q${cx + 2} ${ground - h * 0.95} ${hx} ${hy}" fill="none" stroke="${stemCol}" stroke-width="2.6" stroke-linecap="round"/>
+      ${[0, 1, 2, 3].map((k) => { const a = Math.PI / 2 + (k - 1.5) * 0.55; return `<ellipse cx="${(hx + Math.cos(a) * 8).toFixed(1)}" cy="${(hy + Math.sin(a) * 8).toFixed(1)}" rx="6.5" ry="3.2" transform="rotate(${(a * 180 / Math.PI).toFixed(0)} ${(hx + Math.cos(a) * 8).toFixed(1)} ${(hy + Math.sin(a) * 8).toFixed(1)})" fill="#8a5c56"/>`; }).join("")}
+      <ellipse class="fall" cx="${hx + 3}" cy="${hy + 14}" rx="3.4" ry="1.7" fill="#8a5c56"/>
+    </g>`;
+  }
+  return `<g class="sway" style="transform-origin:${cx}px ${ground}px;animation-delay:${(i * -0.7).toFixed(1)}s">
+    <path d="M${cx} ${ground} Q${cx} ${ground - h * 0.55} ${cx} ${top}" fill="none" stroke="${stemCol}" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="${cx - 9}" cy="${ground - h * 0.35}" rx="8" ry="2.6" transform="rotate(-30 ${cx - 9} ${ground - h * 0.35})" fill="#4ea868"/>
+    ${head}
+  </g>`;
+}
+
+function projectGarden() {
+  const W = 1000, H = 330;
+  const gx = 610, ground = 252;
+  const kinds = [
+    ["passed", "#4d8dff", 100, "passed"], ["failed", "", 92, "failed"], ["flaky", "#ffb347", 110, "flaky"],
+    ["known", "", 96, "defect"], ["skipped", "", 52, "skipped"], ["passed", "#ff7eb6", 118, ""],
+  ];
+  const step = 56;
+  const plants = kinds.map(([k, col, h, label], i) => {
+    const cx = gx + 38 + i * step;
+    return flower(cx, ground, h, col, k, i) + (label ? `<text x="${cx}" y="${ground + 34}" text-anchor="middle" class="mono" font-size="11" fill="${C.dim}">${label}</text>` : "");
+  }).join("");
+  const stats = [["5", "Flower states"], ["22", "Unit tests"], ["2×2", "OS × Python CI"], ["Live", "Every CI run"]];
+  const statEls = stats.map(([v, k], i) => `
+    <g class="up" ${d(0.5 + i * 0.1)}>
+      <text x="${34 + i * 138}" y="262" class="sans" font-size="30" font-weight="800" letter-spacing="-1" fill="${i === 3 ? C.pass : C.accent}">${esc(v)}</text>
+      <text x="${34 + i * 138}" y="288" class="mono" font-size="12" letter-spacing="1" fill="${C.dim}">${esc(k.toUpperCase())}</text>
+    </g>`).join("");
+  const body = `
+${frame(W, H)}
+<rect x="1" y="1" width="6" height="${H - 2}" rx="3" fill="${C.accent}"/>
+<defs><radialGradient id="gg" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="${C.accent}" stop-opacity=".16"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient></defs>
+<rect x="${gx}" y="34" width="356" height="262" rx="16" fill="${C.card}" stroke="${C.line}"/>
+<rect x="${gx}" y="34" width="356" height="262" rx="16" fill="url(#gg)"/>
+<rect x="${gx + 16}" y="${ground}" width="324" height="8" rx="4" fill="#241b15"/>
+${plants}
+<text class="mono fade" x="34" y="52" font-size="12.5" letter-spacing="1.5" fill="${C.dim}">OPEN SOURCE  ·  PYTHON  ·  PILLOW  ·  PLAYWRIGHT REPORTS</text>
+<text class="sans up" ${d(0.1)} x="32" y="104" font-size="40" font-weight="800" letter-spacing="-1.4" fill="${C.fg}">Test Garden</text>
+<text class="sans up" ${d(0.3)} x="34" y="148" font-size="16" fill="${C.muted}">Turns a Playwright run into an animated garden:</text>
+<text class="sans up" ${d(0.34)} x="34" y="172" font-size="16" fill="${C.muted}">passing tests bloom, failures wilt, flaky tests flicker,</text>
+<text class="sans up" ${d(0.38)} x="34" y="196" font-size="16" fill="${C.muted}">known defects carry a ladybug.</text>
+${statEls}`;
+  const css = `
+  @keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+  @keyframes flick{0%,60%{opacity:1}70%{opacity:.35}80%{opacity:1}88%{opacity:.5}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes fall{0%{transform:translate(0,0);opacity:1}100%{transform:translate(6px,34px);opacity:0}}
+  .sway{animation:sway 4.5s ease-in-out infinite}
+  .flick{animation:flick 1.6s steps(1) infinite}
+  .spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+  .fall{animation:fall 2.4s ease-in infinite}`;
+  svg("project-test-garden.svg", W, H,
+    "Featured project: Test Garden. Turns a Playwright run into an animated garden: passing tests bloom, failures wilt, flaky tests flicker, known defects carry a ladybug. 5 flower states, 22 unit tests, CI on 2 operating systems and 2 Python versions, and it runs live on every CI run of the Playwright framework.",
+    body, css);
+}
+
 // ───────────────────────── FOOTER ─────────────────────────
 function footer() {
   const W = 1000, H = 250;
@@ -421,6 +495,7 @@ title(5, "AI in the testing loop.", "AI workflow");
 title(6, "The tools I reach for.", "Toolkit");
 title(7, "Certified across quality, agile & cloud.", "Credentials");
 project();
+projectGarden();
 about();
 impact();
 terminal();

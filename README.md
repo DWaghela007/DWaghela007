@@ -21,6 +21,13 @@
   <a href="https://github.com/DWaghela007/playwright-typescript-framework/actions/workflows/playwright.yml"><img src="https://github.com/DWaghela007/playwright-typescript-framework/actions/workflows/playwright.yml/badge.svg" alt="CI status" /></a>
 </p>
 
+<a href="https://github.com/DWaghela007/test-garden"><img src="./assets/project-test-garden.svg" width="100%" alt="Featured project: Test Garden. Turns a Playwright run into an animated garden: passing tests bloom, failures wilt, flaky tests flicker, known defects carry a ladybug. 5 flower states, 22 unit tests, CI on 2 operating systems and 2 Python versions, live on every CI run." /></a>
+<p align="center">
+  <a href="https://github.com/DWaghela007/test-garden"><img src="https://img.shields.io/badge/Repository-test--garden-ffb347?style=for-the-badge&labelColor=0b0b0e&logo=github&logoColor=f3efe8" alt="Test Garden repository" /></a>
+  <a href="https://dwaghela007.github.io/playwright-typescript-framework/garden.gif"><img src="https://img.shields.io/badge/Latest_garden-live_from_CI-3ddc84?style=for-the-badge&labelColor=0b0b0e&logo=githubactions&logoColor=f3efe8" alt="Latest garden, live from CI" /></a>
+  <a href="https://github.com/DWaghela007/test-garden/actions/workflows/ci.yml"><img src="https://github.com/DWaghela007/test-garden/actions/workflows/ci.yml/badge.svg" alt="Test Garden CI status" /></a>
+</p>
+
 <img src="./assets/title-04.svg" width="100%" alt="(04) Experience — Nine years. Every test green." />
 <img src="./assets/experience.svg" width="100%" alt="Career as a passing Playwright test run: FireFly Batteries, Jr. QA Engineer (2017–2019); Amar Infotech, QA Engineer (2019); eClinicalWorks, Quality Analyst (2019–2022); Ikigai Infotech, Senior QA (2022–2023); Nuwave Communication, QA Manager (2023–present). 5 passed." />
 
