@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="Dhaval Vaghela — QA Manager, Ahmedabad, India. I break things on purpose — so your users never do. PSM I, ISTQB CTFL, 9+ years across SaaS, healthcare and telecom.">
+<title>Dhaval Vaghela — QA Manager, Ahmedabad, India. I break things on purpose — so your users never do. PSM I, ISTQB CTFL, 9+ years across SaaS, healthcare and telecom.</title>
+<style>
+  .sans{font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif} .mono{font-family:ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, 'Liberation Mono', monospace}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .up{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+  .fade{animation:fade 1.2s ease both}
+  .blink{animation:blink 1.1s steps(1) infinite}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+  @keyframes sway{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+  @keyframes flicker{0%,100%{opacity:1}45%{opacity:.8}50%{opacity:.62}55%{opacity:.85}}
+  @keyframes draw{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+  .bulb{transform-box:view-box;transform-origin:850px 0;animation:sway 6s ease-in-out infinite}
+  .flicker{animation:flicker 5s ease-in-out infinite}
+  .draw{stroke-dasharray:70;animation:draw 1s cubic-bezier(.2,.7,.2,1) 1.2s both}</style>
+
+<defs>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffb347" stop-opacity=".55"/>
+    <stop offset=".45" stop-color="#ffb347" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glass" cx="45%" cy="40%" r="60%">
+    <stop offset="0" stop-color="#fff6dc"/>
+    <stop offset=".5" stop-color="#ffb347"/>
+    <stop offset="1" stop-color="#c76a10"/>
+  </radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
+  </pattern>
+  <clipPath id="clip"><rect x="1" y="1" width="998" height="458" rx="22"/></clipPath>
+</defs>
+<rect x="1" y="1" width="998" height="458" rx="22" fill="#0b0b0e" stroke="#2a2a33" />
+<g clip-path="url(#clip)">
+  <rect width="1000" height="460" fill="url(#grid)"/>
+  <circle class="flicker" cx="850" cy="190" r="300" fill="url(#glow)"/>
+  <g class="bulb">
+    <line x1="850" y1="0" x2="850" y2="118" stroke="#55524c" stroke-width="2"/>
+    <rect x="836" y="112" width="28" height="30" rx="4" fill="#8a6a3a"/>
+    <path d="M836 120h28M836 128h28M836 136h28" stroke="#5d4626" stroke-width="2"/>
+    <circle cx="850" cy="184" r="44" fill="url(#glass)"/>
+    <path d="M838 176c4-10 8 10 12 0s8 10 12 0" fill="none" stroke="#fff8e6" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M842 150v26M858 150v26" stroke="#ffe2a8" stroke-width="1.5" opacity=".7"/>
+    <ellipse cx="835" cy="170" rx="8" ry="13" fill="#fff" opacity=".35"/>
+  </g>
+</g>
+
+<g class="fade" style="animation-delay:0.1s">
+  <circle class="pulse" cx="62" cy="66" r="5" fill="#3ddc84"/>
+  <text x="76" y="71" class="mono" font-size="14" letter-spacing="2" fill="#a29e96">QA MANAGER  ·  AHMEDABAD, INDIA</text>
+</g>
+
+<text class="sans up" style="animation-delay:0.25s" x="48" y="196" font-size="118" font-weight="800" letter-spacing="-4" fill="#f3efe8">Dhaval</text>
+<text class="sans up" style="animation-delay:0.45s" x="48" y="310" font-size="118" font-weight="800" letter-spacing="-4" fill="#f3efe8">Vaghela</text>
+<g class="up" style="animation-delay:0.75s">
+  <rect x="512" y="238" width="124" height="74" rx="37" fill="#3ddc84" fill-opacity=".12" stroke="#3ddc84" stroke-width="2"/>
+  <path class="draw" d="M550 276l14 14 28-30" fill="none" stroke="#3ddc84" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+<text class="sans up" style="animation-delay:0.9s" x="56" y="364" font-size="22" font-style="italic" fill="#a29e96">I break things on purpose — so your users never do.</text>
+<g class="up" style="animation-delay:1.1s">
+      <rect x="56" y="392" width="71" height="34" rx="17" fill="#18181f" stroke="#2a2a33"/>
+      <text x="91.5" y="414" text-anchor="middle" class="mono" font-size="13" letter-spacing="1" fill="#f3efe8">PSM I</text></g><g class="up" style="animation-delay:1.2200000000000002s">
+      <rect x="137" y="392" width="112" height="34" rx="17" fill="#18181f" stroke="#2a2a33"/>
+      <text x="193" y="414" text-anchor="middle" class="mono" font-size="13" letter-spacing="1" fill="#f3efe8">ISTQB CTFL</text></g><g class="up" style="animation-delay:1.34s">
+      <rect x="259" y="392" width="96" height="34" rx="17" fill="#18181f" stroke="#2a2a33"/>
+      <text x="307" y="414" text-anchor="middle" class="mono" font-size="13" letter-spacing="1" fill="#ffb347">9+ YEARS</text></g><g class="up" style="animation-delay:1.46s">
+      <rect x="365" y="392" width="251" height="34" rx="17" fill="#18181f" stroke="#2a2a33"/>
+      <text x="490.5" y="414" text-anchor="middle" class="mono" font-size="13" letter-spacing="1" fill="#f3efe8">SAAS · HEALTHCARE · TELECOM</text></g>
+
+<g class="fade" style="animation-delay:1.6s">
+  <text x="944" y="418" text-anchor="end" class="mono" font-size="13" fill="#6f6b65">quality.status: <tspan fill="#3ddc84">all checks passing</tspan><tspan class="blink" fill="#ffb347"> ▍</tspan></text>
+</g>
+</svg>
