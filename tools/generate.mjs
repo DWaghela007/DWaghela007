@@ -181,20 +181,29 @@ function projectCard(theme, kind) {
     }).join("");
   } else {
     const flowers = [[60, 70, "#4d8dff"], [112, 92, "wilt"], [178, 60, "#f59e0b"], [230, 84, "#e879a6"], [282, 44, "bud"], [334, 76, "#8b7cff"], [386, 88, "#4d8dff"], [438, 66, "#e879a6"]];
+    // Living garden: each stem grows, its head blooms, then every plant sways at its own pace.
+    // Wilted flower drops its petal, the flaky one flickers, the bud swells. Static end state = finished garden.
+    const FLAKY = 5;
+    const o = (x, y) => `transform-origin:${f1(x)}px ${f1(y)}px`;
     viz = `<line x1="34" y1="292" x2="466" y2="292" stroke="${t.rule}" stroke-width="2"/>` + flowers.map(([x, h, c], i) => {
-      const top = 292 - h, d = delay(0.4 + i * 0.08);
+      const top = 292 - h, t0 = 0.45 + i * 0.11;
+      const sway = `style="animation:sway ${f1(2.6 + (i % 3) * 0.7)}s ease-in-out ${f1(-i * 0.55)}s infinite alternate;${o(x, 292)}"`;
+      const grow = `style="animation:grow .8s ${EASE} ${f1(t0)}s both;${o(x, 292)}"`;
       if (c === "wilt") {
-        return `<g class="up" ${d}><path d="M${x} 292 Q${x + 2} ${top} ${x + 26} ${292 - h * 0.5}" fill="none" stroke="${t.faint}" stroke-width="2.2"/>
-  <ellipse cx="${x + 27}" cy="${292 - h * 0.5 + 8}" rx="4" ry="7" fill="${t.pen}" opacity=".75"/></g>`;
+        const hy = 292 - h * 0.5 + 8, drop = f1(292 - hy - 6);
+        return `<g ${sway}><path pathLength="1" class="pen" style="animation-delay:${f1(t0)}s;stroke-width:2.2" d="M${x} 292 Q${x + 2} ${top} ${x + 26} ${292 - h * 0.5}" stroke="${t.faint}"/>
+  <ellipse cx="${x + 27}" cy="${f1(hy)}" rx="4" ry="7" fill="${t.pen}" opacity=".75" style="animation:petal 5.5s ease-in ${f1(t0 + 1)}s infinite both;${o(x + 27, hy)};--d:${drop}px"/></g>`;
       }
       if (c === "bud") {
-        return `<g class="up" ${d}><line x1="${x}" y1="292" x2="${x}" y2="${top}" stroke="${t.tick}" stroke-width="2.2"/><ellipse cx="${x}" cy="${top - 5}" rx="3.6" ry="7" fill="${t.tick}" opacity=".6"/></g>`;
+        return `<g ${sway}><line ${grow} x1="${x}" y1="292" x2="${x}" y2="${top}" stroke="${t.tick}" stroke-width="2.2"/><ellipse cx="${x}" cy="${top - 5}" rx="3.6" ry="7" fill="${t.tick}" opacity=".6" style="animation:bloom .6s ease-out ${f1(t0 + 0.6)}s both, bud 1.8s ease-in-out ${f1(t0 + 1.3)}s infinite alternate;${o(x, top + 2)}"/></g>`;
       }
       const petals = Array.from({ length: 6 }, (_, k) => {
         const a = (k * Math.PI) / 3, px = x + Math.cos(a) * 9, py = top + Math.sin(a) * 9;
         return `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="7" ry="4" transform="rotate(${k * 60} ${f1(px)} ${f1(py)})" fill="${c}"/>`;
       }).join("");
-      return `<g class="up" ${d}><line x1="${x}" y1="292" x2="${x}" y2="${top}" stroke="${t.tick}" stroke-width="2.2"/>${petals}<circle cx="${x}" cy="${top}" r="4.2" fill="#fcd34d"/></g>`;
+      const head = `<g style="animation:bloom .75s ease-out ${f1(t0 + 0.6)}s both;${o(x, top)}">${petals}<circle cx="${x}" cy="${top}" r="4.2" fill="#fcd34d"/></g>`;
+      const flick = i === FLAKY ? `<g style="animation:flick 3.8s linear ${f1(t0 + 2)}s infinite">${head}</g>` : head;
+      return `<g ${sway}><line ${grow} x1="${x}" y1="292" x2="${x}" y2="${top}" stroke="${t.tick}" stroke-width="2.2"/>${flick}</g>`;
     }).join("");
   }
   const footer = isPw ? "104 tests  ·  4 browsers  ·  0 flaky" : "5 flower states  ·  22 unit tests";
@@ -217,7 +226,14 @@ ${ann}`;
   const label = isPw
     ? "Project 01: Playwright E2E Framework in TypeScript. Page objects, fixtures, data-driven tests, cross-browser CI and a live report. 104 tests across Chromium, Firefox, WebKit and mobile Chrome, 0 flaky."
     : "Project 02: Test Garden in Python. Turns a Playwright run into an animated garden where failures wilt and flaky tests flicker. 5 flower states, 22 unit tests.";
-  write(`project-${kind}-${theme}.svg`, W, H, label, body);
+  const gardenCss = isPw ? "" : `
+  @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes bloom{0%{transform:scale(0) rotate(-120deg)}70%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes bud{from{transform:scale(1)}to{transform:scale(1.15,1.3)}}
+  @keyframes flick{0%,7%,11%,15%,100%{opacity:1}8%,10%{opacity:.15}12%,14%{opacity:.3}}
+  @keyframes petal{0%{opacity:0;transform:translateY(-6px)}12%,55%{opacity:.75;transform:none}82%{opacity:.75;transform:translate(6px,var(--d)) rotate(80deg)}100%{opacity:0;transform:translate(6px,var(--d)) rotate(90deg)}}`;
+  write(`project-${kind}-${theme}.svg`, W, H, label, body, gardenCss);
 }
 
 // ── 3. IMPACT SCORECARD ──────────────────────────────────────────────────
