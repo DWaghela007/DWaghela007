@@ -274,7 +274,189 @@ ${seal(t, scx, scy, 84, "QUALITY ASSURED · SHIP WITH CONFIDENCE · ", 0.4)}`;
   write(`signoff-${theme}.svg`, W, H, "Reviewed, tested & signed off. — Dhaval Vaghela, QA Manager", body, sealCss(scx, scy));
 }
 
+// ── shared: sheet header line ────────────────────────────────────────────
+const sheetHead = (t, W, left, right) => `
+<g class="fade">
+  <text x="44" y="46" class="mono" font-size="12.5" letter-spacing="2" fill="${t.faint}">${esc(left)}</text>
+  <text x="${W - 44}" y="46" text-anchor="end" class="mono" font-size="12.5" letter-spacing="2" fill="${t.faint}">${esc(right)}</text>
+</g>
+<line x1="44" y1="64" x2="${W - 44}" y2="64" stroke="${t.rule}"/>`;
+
+// ── 5. EXPERIENCE: revision history ──────────────────────────────────────
+function experience(theme) {
+  const t = THEMES[theme], W = 1000;
+  const rows = [
+    ["2023 – NOW", "QA Manager", "Nuwave Communication, Inc", ["Led a 20+ member QA team across", "5+ Agile projects, 100% on-time releases"]],
+    ["2022 – 2023", "Senior QA", "Ikigai Infotech", ["−35% customer-reported defects", "on a SaaS email outreach platform"]],
+    ["2019 – 2022", "Quality Analyst", "eClinicalWorks", ["99% pre-production detection,", "zero HIPAA compliance violations"]],
+    ["2019", "QA Engineer", "Amar Infotech", ["50+ critical UI/UX defects found", "on travel & e-commerce platforms"]],
+    ["2017 – 2019", "Jr. QA Engineer", "FireFly Batteries Pvt Ltd", ["Firmware validation for embedded", "battery management systems"]],
+  ];
+  const top = 112, RH = 88, H = top + rows.length * RH + 20;
+  const railX = 64;
+  const els = rows.map(([period, role, company, result], i) => {
+    const y = top + i * RH, cur = i === 0;
+    return `<g class="up" ${delay(0.15 + i * 0.12)}>
+  <circle cx="${railX}" cy="${y + 30}" r="11" fill="${t.sheet}" stroke="${cur ? t.tick : t.rule}" stroke-width="1.8"/>
+  <text x="96" y="${y + 36}" class="mono" font-size="13" letter-spacing="1" fill="${cur ? t.ink : t.muted}" font-weight="${cur ? 700 : 400}">${esc(period)}</text>
+  <text x="252" y="${y + 36}" class="serif" font-size="25" font-weight="700" fill="${t.ink}">${esc(role)}</text>
+  <text x="253" y="${y + 60}" class="mono" font-size="12" letter-spacing="1" fill="${t.faint}">${esc(company.toUpperCase())}</text>
+  <text x="590" y="${y + 30}" class="sans" font-size="16" fill="${t.ink}">${esc(result[0])}</text>
+  <text x="590" y="${y + 52}" class="sans" font-size="16" fill="${t.muted}">${esc(result[1])}</text>
+  ${i < rows.length - 1 ? `<line x1="96" y1="${y + RH - 6}" x2="${W - 44}" y2="${y + RH - 6}" stroke="${t.rule}"/>` : ""}
+</g>
+${penTick(tick(railX - 7, y + 30, 0.72), t, 2.6, 0.5 + i * 0.15)}`;
+  }).join("");
+  const body = `
+${sheet(t, W, H, false)}
+${sheetHead(t, W, "REVISION HISTORY  ·  2017 → PRESENT", "5 ROLES  ·  9+ YEARS")}
+<text class="mono fade" x="96" y="94" font-size="11" letter-spacing="2" fill="${t.faint}">PERIOD</text>
+<text class="mono fade" x="253" y="94" font-size="11" letter-spacing="2" fill="${t.faint}">ROLE</text>
+<text class="mono fade" x="590" y="94" font-size="11" letter-spacing="2" fill="${t.faint}">SIGNATURE RESULT</text>
+<line x1="${railX}" y1="${top + 30}" x2="${railX}" y2="${top + (rows.length - 1) * RH + 30}" stroke="${t.rule}" stroke-width="2"/>
+${els}
+${pen(penCircle(332, top + 27, 98, 24, 21), t, 2.4, 1.3, 0.9)}`;
+  write(`experience-${theme}.svg`, W, H,
+    "Experience, revision history 2017 to present: QA Manager at Nuwave Communication (2023–now), led a 20+ member QA team across 5+ Agile projects with 100% on-time releases; Senior QA at Ikigai Infotech (2022–2023), −35% customer-reported defects; Quality Analyst at eClinicalWorks (2019–2022), 99% pre-production detection and zero HIPAA violations; QA Engineer at Amar Infotech (2019), 50+ critical UI/UX defects found; Jr. QA Engineer at FireFly Batteries (2017–2019), embedded firmware validation.",
+    body);
+}
+
+// ── 6. AI IN THE TESTING LOOP ────────────────────────────────────────────
+function aiLoop(theme) {
+  const t = THEMES[theme], W = 1000, H = 400;
+  const steps = [
+    ["Claude AI", ["Requirement analysis", "& edge-case discovery"]],
+    ["ChatGPT", ["Test case", "generation"]],
+    ["GitHub Copilot", ["Playwright + TypeScript", "automation"]],
+    ["Rovo", ["Jira defect triage", "& root cause analysis"]],
+  ];
+  const colW = (W - 88) / 4;
+  const els = steps.map(([tool, job], i) => {
+    const x = 44 + i * colW, cx = x + 30;
+    return `<g class="up" ${delay(0.15 + i * 0.15)}>
+  <text x="${cx}" y="128" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="${t.pen}">${i + 1}</text>
+  <text x="${x}" y="190" class="serif" font-size="24" font-weight="700" fill="${t.ink}">${esc(tool)}</text>
+  <text x="${x}" y="218" class="sans" font-size="15" fill="${t.muted}">${esc(job[0])}</text>
+  <text x="${x}" y="239" class="sans" font-size="15" fill="${t.muted}">${esc(job[1])}</text>
+</g>
+${pen(penCircle(cx, 121, 21, 19, 30 + i), t, 2.2, 0.3 + i * 0.15, 0.6)}
+${i < 3 ? `<line class="flow" x1="${cx + 34}" y1="121" x2="${cx + colW - 40}" y2="121" stroke="${t.faint}" stroke-width="1.6" stroke-dasharray="4 6"/>
+<path d="M${cx + colW - 46} 115 l7 6 -7 6" fill="none" stroke="${t.faint}" stroke-width="1.6" stroke-linecap="round"/>` : ""}`;
+  }).join("");
+  const body = `
+${sheet(t, W, H, false)}
+${sheetHead(t, W, "PROCESS  ·  AI-AUGMENTED QA", "4 STEPS  ·  HUMAN IN THE LOOP")}
+${els}
+<line x1="44" y1="276" x2="${W - 44}" y2="276" stroke="${t.rule}"/>
+<text class="mono fade" ${delay(0.9)} x="44" y="312" font-size="12" letter-spacing="2" fill="${t.faint}">RESULT</text>
+${[["+45%", "defect detection accuracy"], ["−30%", "test design time"], ["−30%", "manual regression effort"]].map(([v, k], i) => `
+<g class="up" ${delay(0.9 + i * 0.12)}>
+  <text x="${190 + i * 260}" y="324" class="serif" font-size="34" font-weight="700" fill="${t.ink}">${v}</text>
+  <text x="${191 + i * 260}" y="352" class="sans" font-size="15.5" fill="${t.muted}">${esc(k)}</text>
+</g>`).join("")}
+${pen(penUnderline(188, 296, 334, 12), t, 2.6, 1.3, 0.6)}`;
+  const css = `@keyframes flow{to{stroke-dashoffset:-20}} .flow{animation:flow 1.2s linear infinite}`;
+  write(`ai-${theme}.svg`, W, H,
+    "AI in the testing loop: 1. Claude AI for requirement analysis and edge-case discovery; 2. ChatGPT for test case generation; 3. GitHub Copilot for Playwright + TypeScript automation; 4. Rovo for Jira defect triage and root cause analysis. Result: +45% defect detection accuracy, −30% test design time, −30% manual regression effort.",
+    body, css);
+}
+
+// ── 7. TOOLKIT: spec table with typewriter tags ──────────────────────────
+function toolkit(theme) {
+  const t = THEMES[theme], W = 1000;
+  const groups = [
+    ["Automation & API", ["Playwright", "TypeScript", "Postman", "Swagger", "GitLab CI/CD", "SQL"]],
+    ["AI-augmented testing", ["GitHub Copilot", "ChatGPT", "Claude AI", "Rovo", "Kimi AI"]],
+    ["Testing", ["Functional", "Regression", "Integration", "UAT", "Exploratory", "Risk-based", "End-to-end"]],
+    ["Test management", ["Jira", "Confluence", "TestRail", "TestMo", "HP ALM", "Bugzilla", "Mantis", "Miro"]],
+    ["Leadership & Agile", ["QA strategy", "Quality KPIs", "Mentoring", "Root cause analysis", "Scrum (PSM I)"]],
+    ["Compliance", ["ISO 9001", "ISO 27001", "AS9100", "HIPAA"]],
+  ];
+  const X0 = 300, X1 = W - 44, CH = 30, GAP = 8, CW = 7.6; // mono 13px ≈ 7.2px per glyph; padded estimate
+  let y = 92, rows = "", playwright = null;
+  groups.forEach(([area, tools], gi) => {
+    let x = X0, line = 0, chips = "";
+    tools.forEach((tool) => {
+      const w = Math.round(tool.length * CW + 26);
+      if (x + w > X1) { x = X0; line++; }
+      const cy = y + line * (CH + GAP);
+      chips += `<rect x="${x}" y="${cy}" width="${w}" height="${CH}" rx="6" fill="none" stroke="${t.rule}" stroke-width="1.4"/>
+<text x="${x + w / 2}" y="${cy + 20}" text-anchor="middle" class="mono" font-size="13" fill="${t.ink}">${esc(tool)}</text>`;
+      if (tool === "Playwright") playwright = [x + w / 2, cy + CH / 2, w / 2 + 12];
+      x += w + GAP;
+    });
+    const rowH = (line + 1) * (CH + GAP) + 22;
+    rows += `<g class="up" ${delay(0.1 + gi * 0.1)}>
+  <text x="44" y="${y + 21}" class="serif" font-size="19" font-weight="700" fill="${t.ink}">${esc(area)}</text>
+  ${chips}
+</g>
+${gi < groups.length - 1 ? `<line x1="44" y1="${y + rowH - 14}" x2="${W - 44}" y2="${y + rowH - 14}" stroke="${t.rule}"/>` : ""}`;
+    y += rowH;
+  });
+  const H = y + 12;
+  const body = `
+${sheet(t, W, H, false)}
+${sheetHead(t, W, "TOOLKIT  ·  SPECIFICATION", "6 AREAS  ·  35 TOOLS & PRACTICES")}
+${rows}
+${pen(penCircle(playwright[0], playwright[1], playwright[2], 22, 41), t, 2.4, 1.1, 0.8)}`;
+  write(`toolkit-${theme}.svg`, W, H,
+    "Toolkit. Automation & API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership & Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Compliance: ISO 9001, ISO 27001, AS9100, HIPAA.",
+    body);
+}
+
+// ── 8. CREDENTIALS: certificate register ─────────────────────────────────
+function credentials(theme) {
+  const t = THEMES[theme], W = 1000;
+  const cols = [
+    ["QUALITY & AGILE", [["Professional Scrum Master I", "Scrum.org"], ["ISTQB® Certified Tester", "ISTQB · Foundation Level"], ["Six Sigma Green & Yellow Belt", "University of Georgia"], ["Agile with Atlassian Jira", "Atlassian University"]]],
+    ["CLOUD, DATA & DELIVERY", [["AWS Fundamentals & DevOps", "Amazon Web Services"], ["IBM Data Analyst", "IBM"], ["Google Project Management", "Google"], ["Version Control with Git", "Atlassian"]]],
+  ];
+  const RH = 70, top = 112, H = top + 4 * RH + 16, colW = (W - 88) / 2;
+  const els = cols.map(([head, items], c) => {
+    const x = 44 + c * (colW + 0);
+    return `<text class="mono fade" x="${x}" y="94" font-size="11" letter-spacing="2" fill="${t.faint}">${esc(head)}</text>` + items.map(([name, issuer], i) => {
+      const y = top + i * RH, sx = x + 20, sy = y + 26, k = c * 4 + i;
+      return `<g class="up" ${delay(0.1 + k * 0.07)}>
+  <circle cx="${sx}" cy="${sy}" r="17" fill="none" stroke="${t.tick}" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="${x + 52}" y="${y + 24}" class="serif" font-size="19" font-weight="700" fill="${t.ink}">${esc(name)}</text>
+  <text x="${x + 53}" y="${y + 47}" class="mono" font-size="11.5" letter-spacing="1.2" fill="${t.faint}">${esc(issuer.toUpperCase())}</text>
+  ${i < 3 ? `<line x1="${x}" y1="${y + RH - 8}" x2="${x + colW - 24}" y2="${y + RH - 8}" stroke="${t.rule}"/>` : ""}
+</g>
+${penTick(tick(sx - 8, sy, 0.75), t, 2.6, 0.5 + k * 0.1)}`;
+    }).join("");
+  }).join("");
+  const body = `
+${sheet(t, W, H, false)}
+${sheetHead(t, W, "CREDENTIALS  ·  REGISTER", "8 CERTIFICATIONS")}
+<line x1="${44 + colW - 12}" y1="84" x2="${44 + colW - 12}" y2="${H - 24}" stroke="${t.rule}"/>
+${els}
+${pen(penUnderline(96, 356, top + 34, 14), t, 2.4, 1.2, 0.6)}
+${pen(penUnderline(96, 330, top + RH + 34, 15), t, 2.4, 1.5, 0.6)}`;
+  write(`credentials-${theme}.svg`, W, H,
+    "Credentials: Professional Scrum Master I (Scrum.org); ISTQB Certified Tester Foundation Level; Six Sigma Green and Yellow Belt (University of Georgia); Agile with Atlassian Jira (Atlassian University); AWS Fundamentals and DevOps on AWS (Amazon); IBM Data Analyst (IBM); Google Project Management (Google); Version Control with Git (Atlassian).",
+    body);
+}
+
+// ── 9. EDUCATION: diploma sheet ──────────────────────────────────────────
+function education(theme) {
+  const t = THEMES[theme], W = 1000, H = 190;
+  const body = `
+${sheet(t, W, H)}
+<line x1="62" y1="1" x2="62" y2="${H - 1}" stroke="${t.pen}" stroke-opacity=".28"/>
+<text class="mono fade" x="84" y="50" font-size="12.5" letter-spacing="2" fill="${t.faint}">EDUCATION  ·  DEGREE</text>
+<text class="serif up" ${delay(0.1)} x="82" y="106" font-size="40" font-weight="700" letter-spacing="-.6" fill="${t.ink}">B.E. Electrical</text>
+<text class="sans up" ${delay(0.25)} x="84" y="142" font-size="17" fill="${t.muted}">Gujarat Technological University  ·  Ahmedabad, India</text>
+<text class="serif up" ${delay(0.35)} x="${W - 70}" y="118" text-anchor="end" font-size="58" font-weight="700" letter-spacing="-1" fill="${t.ink}">2015</text>
+${pen(penCircle(W - 138, 98, 92, 40, 51), t, 2.6, 0.9, 0.9)}`;
+  write(`education-${theme}.svg`, W, H, "Education: B.E. Electrical, Gujarat Technological University, Ahmedabad, India, 2015.", body);
+}
+
 for (const theme of Object.keys(THEMES)) {
+  experience(theme);
+  aiLoop(theme);
+  toolkit(theme);
+  credentials(theme);
+  education(theme);
   hero(theme);
   projectCard(theme, "playwright");
   projectCard(theme, "garden");

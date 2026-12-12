@@ -9,7 +9,8 @@
   <a href="#experience">Experience</a> &nbsp;·&nbsp;
   <a href="#ai-in-the-testing-loop">AI in testing</a> &nbsp;·&nbsp;
   <a href="#toolkit">Toolkit</a> &nbsp;·&nbsp;
-  <a href="#credentials">Credentials</a>
+  <a href="#credentials">Credentials</a> &nbsp;·&nbsp;
+  <a href="#education">Education</a>
 </p>
 
 ## Proof of work
@@ -37,13 +38,10 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 
 ## Experience
 
-| Period | Role | Signature result |
-| :-- | :-- | :-- |
-| **2023&#8209;now** | **QA Manager**<br><sub>Nuwave Communication</sub> | 20+ member team, 100% on-time releases |
-| 2022&#8209;2023 | **Senior QA**<br><sub>Ikigai Infotech</sub> | −35% customer-reported defects |
-| 2019&#8209;2022 | **Quality Analyst**<br><sub>eClinicalWorks</sub> | 99% pre-prod detection, 0 HIPAA violations |
-| 2019 | **QA Engineer**<br><sub>Amar Infotech</sub> | 50+ critical UI/UX defects caught |
-| 2017&#8209;2019 | **Jr. QA Engineer**<br><sub>FireFly Batteries</sub> | Embedded firmware validation |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" />
+  <img src="./assets/experience-light.svg" width="100%" alt="Experience, revision history 2017 to present: QA Manager at Nuwave Communication (2023–now), led a 20+ member QA team across 5+ Agile projects with 100% on-time releases; Senior QA at Ikigai Infotech (2022–2023), −35% customer-reported defects; Quality Analyst at eClinicalWorks (2019–2022), 99% pre-production detection, zero HIPAA violations; QA Engineer at Amar Infotech (2019), 50+ critical UI/UX defects found; Jr. QA Engineer at FireFly Batteries (2017–2019), embedded firmware validation." />
+</picture>
 
 <details>
 <summary><b>Full experience</b></summary>
@@ -75,31 +73,48 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 
 ## AI in the testing loop
 
-**Claude AI** requirement analysis & edge cases &nbsp;→&nbsp; **ChatGPT** test case generation &nbsp;→&nbsp; **GitHub Copilot** Playwright automation &nbsp;→&nbsp; **Rovo** Jira defect triage & root cause analysis
-
-Result: test design time down **30%**, while defect detection accuracy rose **45%**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ai-dark.svg" />
+  <img src="./assets/ai-light.svg" width="100%" alt="AI in the testing loop: 1. Claude AI for requirement analysis and edge-case discovery; 2. ChatGPT for test case generation; 3. GitHub Copilot for Playwright + TypeScript automation; 4. Rovo for Jira defect triage and root cause analysis. Result: +45% defect detection accuracy, −30% test design time, −30% manual regression effort." />
+</picture>
 
 ## Toolkit
 
-| Area | Tools & practices |
-| :-- | :-- |
-| **Automation & API** | Playwright · TypeScript · Postman · Swagger · GitLab CI/CD · SQL |
-| **AI-augmented testing** | GitHub Copilot · ChatGPT · Claude AI · Rovo (Atlassian AI) · Kimi AI |
-| **Testing** | Functional · Regression · Integration · UAT · Exploratory · Risk-based · End-to-end |
-| **Test management** | Jira · Confluence · TestRail · TestMo · HP ALM · Bugzilla · Mantis · Miro |
-| **Leadership & Agile** | QA strategy · Quality KPIs · Team mentoring · Root cause analysis · Scrum (PSM I) |
-| **Compliance** | ISO 9001 · ISO 27001 · AS9100 · HIPAA |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg" />
+  <img src="./assets/toolkit-light.svg" width="100%" alt="Toolkit. Automation and API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership and Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Compliance: ISO 9001, ISO 27001, AS9100, HIPAA." />
+</picture>
 
 ## Credentials
 
-| Quality & agile | Cloud, data & delivery |
-| :-- | :-- |
-| Professional Scrum Master I · *Scrum.org* | AWS Fundamentals & DevOps on AWS · *Amazon* |
-| ISTQB® Certified Tester Foundation Level · *ISTQB* | IBM Data Analyst · *IBM* |
-| Six Sigma Green & Yellow Belt · *University of Georgia* | Google Project Management · *Google* |
-| Agile with Atlassian Jira · *Atlassian University* | Version Control with Git · *Atlassian* |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/credentials-dark.svg" />
+  <img src="./assets/credentials-light.svg" width="100%" alt="Credentials: Professional Scrum Master I (Scrum.org); ISTQB Certified Tester Foundation Level; Six Sigma Green and Yellow Belt (University of Georgia); Agile with Atlassian Jira (Atlassian University); AWS Fundamentals and DevOps on AWS (Amazon); IBM Data Analyst (IBM); Google Project Management (Google); Version Control with Git (Atlassian)." />
+</picture>
+
+## Education
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/education-dark.svg" />
+  <img src="./assets/education-light.svg" width="100%" alt="Education: B.E. Electrical, Gujarat Technological University, Ahmedabad, India, 2015." />
+</picture>
+
+<details>
+<summary><b>Text version</b> &nbsp;<sub>toolkit &amp; credentials, for search and screen readers</sub></summary>
+<br />
+
+**Automation & API:** Playwright · TypeScript · Postman · Swagger · GitLab CI/CD · SQL<br />
+**AI-augmented testing:** GitHub Copilot · ChatGPT · Claude AI · Rovo (Atlassian AI) · Kimi AI<br />
+**Testing:** Functional · Regression · Integration · UAT · Exploratory · Risk-based · End-to-end<br />
+**Test management:** Jira · Confluence · TestRail · TestMo · HP ALM · Bugzilla · Mantis · Miro<br />
+**Leadership & Agile:** QA strategy · Quality KPIs · Team mentoring · Root cause analysis · Scrum (PSM I)<br />
+**Compliance:** ISO 9001 · ISO 27001 · AS9100 · HIPAA
+
+**Certifications:** Professional Scrum Master I (Scrum.org) · ISTQB® Certified Tester Foundation Level · Six Sigma Green & Yellow Belt (University of Georgia) · Agile with Atlassian Jira (Atlassian University) · AWS Fundamentals & DevOps on AWS (Amazon) · IBM Data Analyst (IBM) · Google Project Management (Google) · Version Control with Git (Atlassian)
 
 **Education:** B.E. Electrical, Gujarat Technological University, Ahmedabad (2015)
+
+</details>
 
 <br />
 
