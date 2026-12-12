@@ -13,7 +13,15 @@
 <img src="./assets/title-02.svg" width="100%" alt="(02) Impact — Proof, measured." />
 <img src="./assets/impact.svg" width="100%" alt="Impact: 18+ months with zero critical defects and 100% on-time releases; +45% defect detection accuracy and −30% test design time with AI-augmented QA; −30% manual regression effort with Playwright + TypeScript; API coverage from 10% to 30%; 99% pre-production detection for a 100K+ user healthcare platform; 2 ISO audits cleared with 0 major findings." />
 
-<img src="./assets/title-03.svg" width="100%" alt="(03) Experience — Nine years. Every test green." />
+<img src="./assets/title-03.svg" width="100%" alt="(03) Open-source work — Quality you can inspect." />
+<a href="https://github.com/DWaghela007/playwright-typescript-framework"><img src="./assets/project-playwright.svg" width="100%" alt="Featured project: Playwright + TypeScript E2E Framework. Page Object Model, custom fixtures, data-driven tests, root-caused flake fixes and a live report published by CI. 26 scenarios, 4 browsers, 313 of 313 stress runs passed, 0 flaky tests." /></a>
+<p align="center">
+  <a href="https://github.com/DWaghela007/playwright-typescript-framework"><img src="https://img.shields.io/badge/Repository-playwright--typescript--framework-ffb347?style=for-the-badge&labelColor=0b0b0e&logo=github&logoColor=f3efe8" alt="Repository" /></a>
+  <a href="https://dwaghela007.github.io/playwright-typescript-framework/"><img src="https://img.shields.io/badge/Live_test_report-GitHub_Pages-3ddc84?style=for-the-badge&labelColor=0b0b0e&logo=playwright&logoColor=f3efe8" alt="Live test report" /></a>
+  <a href="https://github.com/DWaghela007/playwright-typescript-framework/actions/workflows/playwright.yml"><img src="https://github.com/DWaghela007/playwright-typescript-framework/actions/workflows/playwright.yml/badge.svg" alt="CI status" /></a>
+</p>
+
+<img src="./assets/title-04.svg" width="100%" alt="(04) Experience — Nine years. Every test green." />
 <img src="./assets/experience.svg" width="100%" alt="Career as a passing Playwright test run: FireFly Batteries, Jr. QA Engineer (2017–2019); Amar Infotech, QA Engineer (2019); eClinicalWorks, Quality Analyst (2019–2022); Ikigai Infotech, Senior QA (2022–2023); Nuwave Communication, QA Manager (2023–present). 5 passed." />
 
 <details>
@@ -44,10 +52,10 @@
 
 </details>
 
-<img src="./assets/title-04.svg" width="100%" alt="(04) AI workflow — AI in the testing loop." />
+<img src="./assets/title-05.svg" width="100%" alt="(05) AI workflow — AI in the testing loop." />
 <img src="./assets/ai-workflow.svg" width="100%" alt="Claude AI for requirement analysis, ChatGPT for test case generation, GitHub Copilot for Playwright automation, Rovo for Jira defect triage. Results: +45% defect detection accuracy, −30% test design time, −30% manual regression effort." />
 
-<img src="./assets/title-05.svg" width="100%" alt="(05) Toolkit — The tools I reach for." />
+<img src="./assets/title-06.svg" width="100%" alt="(06) Toolkit — The tools I reach for." />
 <img src="./assets/toolkit.svg" width="100%" alt="Toolkit: QA leadership, AI-augmented testing, automation and API, core QA, Agile and Scrum, compliance and tooling." />
 
 <p align="center">
@@ -67,7 +75,7 @@
   <img src="https://img.shields.io/badge/TestMo-5B47E0?style=flat-square" alt="TestMo" />
 </p>
 
-<img src="./assets/title-06.svg" width="100%" alt="(06) Credentials — Certified across quality, agile and cloud." />
+<img src="./assets/title-07.svg" width="100%" alt="(07) Credentials — Certified across quality, agile and cloud." />
 <img src="./assets/certifications.svg" width="100%" alt="Certifications: PSM I, ISTQB CTFL, Google Project Management, Six Sigma Green and Yellow Belt, AWS Fundamentals and DevOps on AWS, IBM Data Analyst, Agile with Atlassian Jira, Version Control with Git. Education: B.E. Electrical, Gujarat Technological University, 2015." />
 
 <br />

@@ -359,6 +359,40 @@ function certs() {
     rows + edu);
 }
 
+// ─────────────────────── FEATURED PROJECT ───────────────────────
+function project() {
+  const W = 1000, H = 330;
+  const stats = [["26", "Scenarios"], ["4", "Browsers"], ["313/313", "Stress runs"], ["0", "Flaky tests"]];
+  const statEls = stats.map(([v, k], i) => `
+    <g class="up" ${d(0.5 + i * 0.1)}>
+      <text x="${34 + i * 138}" y="262" class="sans" font-size="30" font-weight="800" letter-spacing="-1" fill="${i === 3 ? C.pass : C.accent}">${esc(v)}</text>
+      <text x="${34 + i * 138}" y="288" class="mono" font-size="12" letter-spacing="1" fill="${C.dim}">${esc(k.toUpperCase())}</text>
+    </g>`).join("");
+  const runs = [["chromium", "26"], ["firefox", "26"], ["webkit", "26"], ["mobile-chrome", "26"]];
+  const tx = 640, ty = 34;
+  const runEls = runs.map(([b, n], i) => `
+    <text class="mono up" ${d(0.6 + i * 0.18)} x="${tx + 24}" y="${ty + 92 + i * 30}" font-size="14.5" fill="${C.fg}" xml:space="preserve"><tspan fill="${C.pass}">✓</tspan> ${b.padEnd(14)}<tspan fill="${C.dim}">${n} passed</tspan></text>`).join("");
+  const body = `
+${frame(W, H)}
+<rect x="1" y="1" width="6" height="${H - 2}" rx="3" fill="${C.pass}"/>
+<text class="mono fade" x="34" y="52" font-size="12.5" letter-spacing="1.5" fill="${C.dim}">OPEN SOURCE  ·  PLAYWRIGHT  ·  TYPESCRIPT  ·  GITHUB ACTIONS</text>
+<text class="sans up" ${d(0.1)} x="32" y="98" font-size="32" font-weight="800" letter-spacing="-1" fill="${C.fg}">Playwright + TypeScript</text>
+<text class="sans up" ${d(0.18)} x="32" y="136" font-size="32" font-weight="800" letter-spacing="-1" fill="${C.fg}">E2E Framework</text>
+<text class="sans up" ${d(0.3)} x="34" y="176" font-size="16" fill="${C.muted}">Page Object Model · custom fixtures · data-driven tests ·</text>
+<text class="sans up" ${d(0.34)} x="34" y="200" font-size="16" fill="${C.muted}">root-caused flake fixes · live report published by CI</text>
+${statEls}
+<g class="up" ${d(0.4)}>
+  <rect x="${tx}" y="${ty}" width="326" height="262" rx="16" fill="${C.card}" stroke="${C.line}"/>
+  <circle cx="${tx + 22}" cy="${ty + 22}" r="5" fill="#ff5f57"/><circle cx="${tx + 38}" cy="${ty + 22}" r="5" fill="#febc2e"/><circle cx="${tx + 54}" cy="${ty + 22}" r="5" fill="#28c840"/>
+  <text x="${tx + 24}" y="${ty + 60}" class="mono" font-size="13.5" fill="${C.muted}"><tspan fill="${C.accent}">$</tspan> npx playwright test</text>
+</g>
+${runEls}
+<text class="mono up" ${d(1.4)} x="${tx + 24}" y="${ty + 228}" font-size="15" font-weight="700" fill="${C.pass}">104 passed <tspan font-weight="400" fill="${C.dim}">· 0 failed</tspan><tspan class="blink" fill="${C.accent}"> ▍</tspan></text>`;
+  svg("project-playwright.svg", W, H,
+    "Featured project: Playwright + TypeScript E2E Framework. Page Object Model, custom fixtures, data-driven tests, root-caused flake fixes and a live report published by CI. 26 scenarios, 4 browsers, 313 of 313 stress runs passed, 0 flaky tests.",
+    body);
+}
+
 // ───────────────────────── FOOTER ─────────────────────────
 function footer() {
   const W = 1000, H = 250;
@@ -381,10 +415,12 @@ ${frame(W, H)}
 hero();
 title(1, "Quality is a leadership discipline.", "About");
 title(2, "Proof, measured.", "Impact");
-title(3, "Nine years. Every test green.", "Experience");
-title(4, "AI in the testing loop.", "AI workflow");
-title(5, "The tools I reach for.", "Toolkit");
-title(6, "Certified across quality, agile & cloud.", "Credentials");
+title(3, "Quality you can inspect.", "Open-source work");
+title(4, "Nine years. Every test green.", "Experience");
+title(5, "AI in the testing loop.", "AI workflow");
+title(6, "The tools I reach for.", "Toolkit");
+title(7, "Certified across quality, agile & cloud.", "Credentials");
+project();
 about();
 impact();
 terminal();
