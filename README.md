@@ -33,7 +33,14 @@
   </picture></a>
 </p>
 
-All three run in CI: 104 cross-browser tests on every push and every night, a **[live test report](https://dwaghela007.github.io/playwright-typescript-framework/)**, a freshly grown **[test garden](https://dwaghela007.github.io/playwright-typescript-framework/garden.gif)** of the latest run, and the **[weather station](https://github.com/DWaghela007/test-weather-station)** above, which logs every run and forecasts the next one.
+<p>
+  <a href="https://github.com/DWaghela007/pipeline-metro-map"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DWaghela007/playwright-typescript-framework/pipeline-map/metro-dark.svg" />
+    <img src="https://raw.githubusercontent.com/DWaghela007/playwright-typescript-framework/pipeline-map/metro-light.svg" width="98.5%" alt="Project 04, live: Pipeline Metro Map in Python. The latest CI run of my Playwright framework drawn as a metro map: each job a line, each step a station with its time, a train that arrives or stops at the first failure, and the slowest stop circled." />
+  </picture></a>
+</p>
+
+All four run in CI: 104 cross-browser tests on every push and every night, a **[live test report](https://dwaghela007.github.io/playwright-typescript-framework/)**, a freshly grown **[test garden](https://dwaghela007.github.io/playwright-typescript-framework/garden.gif)** of the latest run, the **[weather station](https://github.com/DWaghela007/test-weather-station)** that logs every run and forecasts the next, and the **[metro map](https://github.com/DWaghela007/pipeline-metro-map)** that redraws the pipeline after every run.
 The framework README explains how I root-caused WebKit flakiness instead of hiding it behind retries.
 
 ## Impact
