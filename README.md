@@ -26,7 +26,14 @@
   </picture></a>
 </p>
 
-Both run in CI on every push: 104 cross-browser tests, a **[live test report](https://dwaghela007.github.io/playwright-typescript-framework/)**, and a freshly grown **[test garden](https://dwaghela007.github.io/playwright-typescript-framework/garden.gif)** of the latest run.
+<p>
+  <a href="https://github.com/DWaghela007/test-weather-station"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://dwaghela007.github.io/playwright-typescript-framework/weather/weather-dark.svg" />
+    <img src="https://dwaghela007.github.io/playwright-typescript-framework/weather/weather-light.svg" width="98.5%" alt="Project 03, live: Test Weather Station in Python. A weather forecast for my Playwright framework, redrawn after every CI run: today's weather, tomorrow's chance of rain, a flaky-test watch list and a 14-day strip." />
+  </picture></a>
+</p>
+
+All three run in CI: 104 cross-browser tests on every push and every night, a **[live test report](https://dwaghela007.github.io/playwright-typescript-framework/)**, a freshly grown **[test garden](https://dwaghela007.github.io/playwright-typescript-framework/garden.gif)** of the latest run, and the **[weather station](https://github.com/DWaghela007/test-weather-station)** above, which logs every run and forecasts the next one.
 The framework README explains how I root-caused WebKit flakiness instead of hiding it behind retries.
 
 ## Impact
