@@ -72,26 +72,31 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 <br />
 
 **Quality Assurance Manager** · Nuwave Communication, Inc · *Jun 2023 – Present*
-- Directed a 20+ member QA team across 5+ simultaneous Agile projects with 100% on-time releases and zero post-production critical defects for 18+ months.
-- Built a Playwright + TypeScript automation suite with GitHub Copilot, cutting manual regression effort by 30%.
-- Pioneered AI-augmented QA with ChatGPT, Claude AI and Rovo: +45% defect detection accuracy and −30% test design time.
-- Cut production defects by 40% through quality gates, shift-left practices and STLC adherence in every sprint.
+- Lead a 20+ member QA team across 5+ concurrent Agile projects, delivering 100% on-time 6-week releases with zero critical production defects for 18+ months.
+- Personally hired and onboarded 15+ QA engineers; run performance reviews and coach the team in exploratory and AI-assisted testing, raising team velocity by 20%.
+- Recommend go/no-go for every release, backed by quality gates and live QA dashboards in TestMo and Excel.
+- Cut production defects by 40% through shift-left testing and STLC discipline in every sprint, with fewer than 2 customer-reported bugs per release, all customer-specific.
+- Own QA planning and budget: effort estimation and timelines, build-vs-buy tool evaluations and selection, and test environments and test data across projects.
+- Drove adoption of an AI-augmented QA workflow across a 20+ member team, with GitHub Copilot, Claude AI, Rovo and a bug-reporting agent I built: +45% defect detection accuracy, −30% test design time.
+- Built a Playwright + TypeScript automation suite that cut manual regression effort by 30%, and grew API test coverage from 10% to 30%.
 - Led ISO 9001/27001 audit readiness, clearing 2 external audits with zero major findings.
 
 **Senior Quality Assurance** · Ikigai Infotech · *May 2022 – Feb 2023*
-- Owned the end-to-end QA lifecycle for a SaaS email outreach platform, delivering defect-free releases across 10+ sprints.
+- Owned the end-to-end QA lifecycle for a SaaS email outreach platform in a 2-person QA team, delivering defect-free releases across 10+ sprints.
 - Reduced customer-reported defects by 35% through structured exploratory and session-based testing.
-- Reusable regression suites saved ~15 hours per sprint; standardised Jira triage cut resolution time by 20%.
+- Built reusable regression suites that saved ~15 hours per sprint and shortened regression by 2 days per release.
+- Standardised Jira defect triage, cutting average resolution time by 20%.
 
 **Quality Analyst** · eClinicalWorks · *Sep 2019 – Apr 2022*
-- Tested a healthcare platform serving 100K+ users with a 99% pre-production defect detection rate.
-- Embedded HIPAA quality checkpoints, with zero compliance violations; traceability matrices cut rework cycles by 20%.
+- Led functional, integration and UAT testing for a healthcare platform serving 100K+ users, with a 99% pre-production defect detection rate.
+- Embedded HIPAA quality checkpoints across patient data, access control and audit logging, with zero compliance violations.
+- Traceability matrices and structured documentation cut rework cycles by 20%.
 
 **QA Engineer** · Amar Infotech · *Apr 2019 – Sep 2019*
-- Functional, sanity and regression testing for travel booking and e-commerce platforms; 50+ critical UI/UX defects identified.
+- Functional, sanity and regression testing for travel booking and e-commerce platforms; identified 50+ critical UI/UX defects.
 
 **Jr. QA Engineer** · FireFly Batteries Pvt Ltd · *May 2017 – Mar 2019*
-- Validated firmware quality for embedded battery management systems through functional and performance testing.
+- Validated firmware quality for embedded battery management systems through functional and performance testing ahead of hardware launches.
 
 </details>
 
@@ -99,21 +104,23 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/ai-dark.svg" />
-  <img src="./assets/ai-light.svg" width="100%" alt="AI in the testing loop: 1. Claude AI for requirement analysis and edge-case discovery; 2. ChatGPT for test case generation; 3. GitHub Copilot for Playwright + TypeScript automation; 4. Rovo for Jira defect triage and root cause analysis. Result: +45% defect detection accuracy, −30% test design time, −30% manual regression effort." />
+  <img src="./assets/ai-light.svg" width="100%" alt="AI in the testing loop, humans decide and AI accelerates: 1. GitHub Copilot maps every area a change can affect, confirmed by tech leads; 2. Rovo in Jira turns the story into test scenarios, reviewed by QA; 3. Claude AI and GitHub Copilot speed up Playwright + TypeScript automation, with code review; 4. A bug agent I built turns a screenshot or title into a complete Jira bug report, re-run by the tester. Result: +45% defect detection accuracy, −30% test design time, −30% manual regression effort." />
 </picture>
+
+Every stage has a named human check: AI sees test data and our own docs, never real customer data. AI drafts, people decide.
 
 ## Toolkit
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg" />
-  <img src="./assets/toolkit-light.svg" width="100%" alt="Toolkit. Automation and API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership and Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Product: product strategy, roadmapping, pricing, go-to-market, Chrome Web Store launch. Compliance: ISO 9001, ISO 27001, AS9100, HIPAA." />
+  <img src="./assets/toolkit-light.svg" width="100%" alt="Toolkit. Leading QA teams: hiring and interviews, team leadership, mentoring, stakeholder management, Scrum (PSM I), sprint planning. AI-augmented testing: GitHub Copilot, Claude AI, Rovo, an AI bug-report agent, change impact analysis. Quality and release: test strategy, release planning, quality gates, go/no-go, risk-based testing, shift-left. Quality metrics: defect leakage, escape rate, defect removal efficiency, root cause analysis, defect triage. Automation and CI: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, GitHub Actions, flaky-test analytics. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis. Product: product strategy, roadmapping, pricing, go-to-market, Chrome Web Store launch. Compliance: ISO 9001, ISO 27001, HIPAA, audit readiness, traceability." />
 </picture>
 
 ## Credentials
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/credentials-dark.svg" />
-  <img src="./assets/credentials-light.svg" width="100%" alt="Credentials: Professional Scrum Master I (Scrum.org); ISTQB Certified Tester Foundation Level; Six Sigma Green and Yellow Belt (University of Georgia); Agile with Atlassian Jira (Atlassian University); AWS Fundamentals and DevOps on AWS (Amazon); IBM Data Analyst (IBM); Google Project Management (Google); Version Control with Git (Atlassian)." />
+  <img src="./assets/credentials-light.svg" width="100%" alt="Credentials: Professional Scrum Master I (Scrum.org); ISTQB Certified Tester Foundation Level; Google Project Management (Google); Agile with Atlassian Jira (Atlassian University); Six Sigma Green and Yellow Belt (University of Georgia); AWS Fundamentals and DevOps on AWS (Amazon); IBM Data Analyst (IBM); Version Control with Git (Atlassian)." />
 </picture>
 
 ## Education
@@ -127,15 +134,16 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 <summary><b>Text version</b> &nbsp;<sub>toolkit &amp; credentials, for search and screen readers</sub></summary>
 <br />
 
-**Automation & API:** Playwright · TypeScript · Postman · Swagger · GitLab CI/CD · SQL<br />
-**AI-augmented testing:** GitHub Copilot · ChatGPT · Claude AI · Rovo (Atlassian AI) · Kimi AI<br />
-**Testing:** Functional · Regression · Integration · UAT · Exploratory · Risk-based · End-to-end<br />
-**Test management:** Jira · Confluence · TestRail · TestMo · HP ALM · Bugzilla · Mantis · Miro<br />
-**Leadership & Agile:** QA strategy · Quality KPIs · Team mentoring · Root cause analysis · Scrum (PSM I)<br />
+**Leading QA teams:** Hiring & interviews · Team leadership · Mentoring · Stakeholder management · Scrum (PSM I) · Sprint planning<br />
+**AI-augmented testing:** GitHub Copilot · Claude AI · Rovo (Atlassian AI) · AI bug-report agent · Change impact analysis<br />
+**Quality & release:** Test strategy · Release planning · Quality gates · Go / no-go · Risk-based testing · Shift-left<br />
+**Quality metrics:** Defect leakage · Escape rate · Defect removal efficiency · Root cause analysis · Defect triage<br />
+**Automation & CI:** Playwright · TypeScript · Postman · Swagger · GitLab CI/CD · GitHub Actions · Flaky-test analytics<br />
+**Test management:** Jira · Confluence · TestRail · TestMo · HP ALM · Bugzilla · Mantis<br />
 **Product:** Product strategy · Roadmapping · Pricing · Go-to-market · Chrome Web Store launch<br />
-**Compliance:** ISO 9001 · ISO 27001 · AS9100 · HIPAA
+**Compliance:** ISO 9001 · ISO 27001 · HIPAA · Audit readiness · Traceability
 
-**Certifications:** Professional Scrum Master I (Scrum.org) · ISTQB® Certified Tester Foundation Level · Six Sigma Green & Yellow Belt (University of Georgia) · Agile with Atlassian Jira (Atlassian University) · AWS Fundamentals & DevOps on AWS (Amazon) · IBM Data Analyst (IBM) · Google Project Management (Google) · Version Control with Git (Atlassian)
+**Certifications:** Professional Scrum Master I (Scrum.org) · ISTQB® Certified Tester Foundation Level · Google Project Management (Google) · Agile with Atlassian Jira (Atlassian University) · Six Sigma Green & Yellow Belt (University of Georgia) · AWS Fundamentals & DevOps on AWS (Amazon) · IBM Data Analyst (IBM) · Version Control with Git (Atlassian)
 
 **Education:** B.E. Electrical, Gujarat Technological University, Ahmedabad (2015)
 

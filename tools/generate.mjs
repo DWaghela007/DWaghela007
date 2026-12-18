@@ -241,7 +241,7 @@ function impact(theme) {
   const t = THEMES[theme], W = 1000, H = 392;
   const tiles = [
     ["18+", "months with zero critical", "production defects", "NUWAVE · 5+ AGILE PROJECTS"],
-    ["+45%", "defect detection accuracy", "with AI-augmented QA", "CLAUDE AI · CHATGPT · ROVO"],
+    ["+45%", "defect detection accuracy", "with AI-augmented QA", "COPILOT · CLAUDE AI · ROVO"],
     ["−40%", "production defects via quality", "gates and shift-left", "STLC IN EVERY SPRINT"],
     ["−30%", "manual regression effort", "with Playwright + TypeScript", "BUILT WITH GITHUB COPILOT"],
     ["99%", "pre-production detection", "on a 100K+ user platform", "ECLINICALWORKS · HIPAA"],
@@ -341,19 +341,20 @@ ${pen(penCircle(332, top + 27, 98, 24, 21), t, 2.4, 1.3, 0.9)}`;
 function aiLoop(theme) {
   const t = THEMES[theme], W = 1000, H = 400;
   const steps = [
-    ["Claude AI", ["Requirement analysis", "& edge-case discovery"]],
-    ["ChatGPT", ["Test case", "generation"]],
-    ["GitHub Copilot", ["Playwright + TypeScript", "automation"]],
-    ["Rovo", ["Jira defect triage", "& root cause analysis"]],
+    ["GitHub Copilot", ["Maps every area a", "change can affect"], "TECH LEADS CONFIRM"],
+    ["Rovo in Jira", ["Turns the story into", "test scenarios"], "QA REVIEWS & ADDS"],
+    ["Claude + Copilot", ["Playwright + TypeScript", "automation"], "CODE REVIEW"],
+    ["My bug agent", ["Screenshot or title to a", "complete Jira bug report"], "TESTER RE-RUNS IT"],
   ];
   const colW = (W - 88) / 4;
-  const els = steps.map(([tool, job], i) => {
+  const els = steps.map(([tool, job, check], i) => {
     const x = 44 + i * colW, cx = x + 30;
     return `<g class="up" ${delay(0.15 + i * 0.15)}>
   <text x="${cx}" y="128" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="${t.pen}">${i + 1}</text>
   <text x="${x}" y="190" class="serif" font-size="24" font-weight="700" fill="${t.ink}">${esc(tool)}</text>
   <text x="${x}" y="218" class="sans" font-size="15" fill="${t.muted}">${esc(job[0])}</text>
   <text x="${x}" y="239" class="sans" font-size="15" fill="${t.muted}">${esc(job[1])}</text>
+  <text x="${x}" y="262" class="mono" font-size="11" letter-spacing="1" fill="${t.tick}">✓ ${esc(check)}</text>
 </g>
 ${pen(penCircle(cx, 121, 21, 19, 30 + i), t, 2.2, 0.3 + i * 0.15, 0.6)}
 ${i < 3 ? `<line class="flow" x1="${cx + 34}" y1="121" x2="${cx + colW - 40}" y2="121" stroke="${t.faint}" stroke-width="1.6" stroke-dasharray="4 6"/>
@@ -361,9 +362,9 @@ ${i < 3 ? `<line class="flow" x1="${cx + 34}" y1="121" x2="${cx + colW - 40}" y2
   }).join("");
   const body = `
 ${sheet(t, W, H, false)}
-${sheetHead(t, W, "PROCESS  ·  AI-AUGMENTED QA", "4 STEPS  ·  HUMAN IN THE LOOP")}
+${sheetHead(t, W, "PROCESS  ·  AI-AUGMENTED QA", "HUMANS DECIDE  ·  AI ACCELERATES")}
 ${els}
-<line x1="44" y1="276" x2="${W - 44}" y2="276" stroke="${t.rule}"/>
+<line x1="44" y1="280" x2="${W - 44}" y2="280" stroke="${t.rule}"/>
 <text class="mono fade" ${delay(0.9)} x="44" y="312" font-size="12" letter-spacing="2" fill="${t.faint}">RESULT</text>
 ${[["+45%", "defect detection accuracy"], ["−30%", "test design time"], ["−30%", "manual regression effort"]].map(([v, k], i) => `
 <g class="up" ${delay(0.9 + i * 0.12)}>
@@ -373,7 +374,7 @@ ${[["+45%", "defect detection accuracy"], ["−30%", "test design time"], ["−3
 ${pen(penUnderline(188, 296, 334, 12), t, 2.6, 1.3, 0.6)}`;
   const css = `@keyframes flow{to{stroke-dashoffset:-20}} .flow{animation:flow 1.2s linear infinite}`;
   write(`ai-${theme}.svg`, W, H,
-    "AI in the testing loop: 1. Claude AI for requirement analysis and edge-case discovery; 2. ChatGPT for test case generation; 3. GitHub Copilot for Playwright + TypeScript automation; 4. Rovo for Jira defect triage and root cause analysis. Result: +45% defect detection accuracy, −30% test design time, −30% manual regression effort.",
+    "AI in the testing loop, humans decide and AI accelerates: 1. GitHub Copilot maps every area a change can affect, confirmed by tech leads; 2. Rovo in Jira turns the story into test scenarios, reviewed by QA; 3. Claude AI and GitHub Copilot speed up Playwright + TypeScript automation, with code review; 4. A bug agent I built turns a screenshot or title into a complete Jira bug report, re-run by the tester. Result: +45% defect detection accuracy, −30% test design time, −30% manual regression effort.",
     body, css);
 }
 
@@ -381,13 +382,14 @@ ${pen(penUnderline(188, 296, 334, 12), t, 2.6, 1.3, 0.6)}`;
 function toolkit(theme) {
   const t = THEMES[theme], W = 1000;
   const groups = [
-    ["Automation & API", ["Playwright", "TypeScript", "Postman", "Swagger", "GitLab CI/CD", "SQL"]],
-    ["AI-augmented testing", ["GitHub Copilot", "ChatGPT", "Claude AI", "Rovo", "Kimi AI"]],
-    ["Testing", ["Functional", "Regression", "Integration", "UAT", "Exploratory", "Risk-based", "End-to-end"]],
-    ["Test management", ["Jira", "Confluence", "TestRail", "TestMo", "HP ALM", "Bugzilla", "Mantis", "Miro"]],
-    ["Leadership & Agile", ["QA strategy", "Quality KPIs", "Mentoring", "Root cause analysis", "Scrum (PSM I)"]],
+    ["Leading QA teams", ["Hiring & interviews", "Team leadership", "Mentoring", "Stakeholder management", "Scrum (PSM I)", "Sprint planning"]],
+    ["AI-augmented testing", ["GitHub Copilot", "Claude AI", "Rovo", "AI bug-report agent", "Change impact analysis"]],
+    ["Quality & release", ["Test strategy", "Release planning", "Quality gates", "Go / no-go", "Risk-based testing", "Shift-left"]],
+    ["Quality metrics", ["Defect leakage", "Escape rate", "Defect removal efficiency", "Root cause analysis", "Defect triage"]],
+    ["Automation & CI", ["Playwright", "TypeScript", "Postman", "Swagger", "GitLab CI/CD", "GitHub Actions", "Flaky-test analytics"]],
+    ["Test management", ["Jira", "Confluence", "TestRail", "TestMo", "HP ALM", "Bugzilla", "Mantis"]],
     ["Product", ["Product strategy", "Roadmapping", "Pricing", "Go-to-market", "Chrome Web Store launch"]],
-    ["Compliance", ["ISO 9001", "ISO 27001", "AS9100", "HIPAA"]],
+    ["Compliance", ["ISO 9001", "ISO 27001", "HIPAA", "Audit readiness", "Traceability"]],
   ];
   const X0 = 300, X1 = W - 44, CH = 30, GAP = 8, CW = 7.6; // mono 13px ≈ 7.2px per glyph; padded estimate
   let y = 92, rows = "", playwright = null;
@@ -417,7 +419,7 @@ ${sheetHead(t, W, "TOOLKIT  ·  SPECIFICATION", `${groups.length} AREAS  ·  ${g
 ${rows}
 ${pen(penCircle(playwright[0], playwright[1], playwright[2], 22, 41), t, 2.4, 1.1, 0.8)}`;
   write(`toolkit-${theme}.svg`, W, H,
-    "Toolkit. Automation & API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership & Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Product: product strategy, roadmapping, pricing, go-to-market, Chrome Web Store launch. Compliance: ISO 9001, ISO 27001, AS9100, HIPAA.",
+    "Toolkit. Leading QA teams: hiring and interviews, team leadership, mentoring, stakeholder management, Scrum (PSM I), sprint planning. AI-augmented testing: GitHub Copilot, Claude AI, Rovo, an AI bug-report agent, change impact analysis. Quality and release: test strategy, release planning, quality gates, go/no-go, risk-based testing, shift-left. Quality metrics: defect leakage, escape rate, defect removal efficiency, root cause analysis, defect triage. Automation and CI: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, GitHub Actions, flaky-test analytics. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis. Product: product strategy, roadmapping, pricing, go-to-market, Chrome Web Store launch. Compliance: ISO 9001, ISO 27001, HIPAA, audit readiness, traceability.",
     body);
 }
 
@@ -425,8 +427,8 @@ ${pen(penCircle(playwright[0], playwright[1], playwright[2], 22, 41), t, 2.4, 1.
 function credentials(theme) {
   const t = THEMES[theme], W = 1000;
   const cols = [
-    ["QUALITY & AGILE", [["Professional Scrum Master I", "Scrum.org"], ["ISTQB® Certified Tester", "ISTQB · Foundation Level"], ["Six Sigma Green & Yellow Belt", "University of Georgia"], ["Agile with Atlassian Jira", "Atlassian University"]]],
-    ["CLOUD, DATA & DELIVERY", [["AWS Fundamentals & DevOps", "Amazon Web Services"], ["IBM Data Analyst", "IBM"], ["Google Project Management", "Google"], ["Version Control with Git", "Atlassian"]]],
+    ["QUALITY, AGILE & DELIVERY", [["Professional Scrum Master I", "Scrum.org"], ["ISTQB® Certified Tester", "ISTQB · Foundation Level"], ["Google Project Management", "Google"], ["Agile with Atlassian Jira", "Atlassian University"]]],
+    ["PROCESS, CLOUD & DATA", [["Six Sigma Green & Yellow Belt", "University of Georgia"], ["AWS Fundamentals & DevOps", "Amazon Web Services"], ["IBM Data Analyst", "IBM"], ["Version Control with Git", "Atlassian"]]],
   ];
   const RH = 70, top = 112, H = top + 4 * RH + 16, colW = (W - 88) / 2;
   const els = cols.map(([head, items], c) => {
@@ -450,7 +452,7 @@ ${els}
 ${pen(penUnderline(96, 356, top + 34, 14), t, 2.4, 1.2, 0.6)}
 ${pen(penUnderline(96, 330, top + RH + 34, 15), t, 2.4, 1.5, 0.6)}`;
   write(`credentials-${theme}.svg`, W, H,
-    "Credentials: Professional Scrum Master I (Scrum.org); ISTQB Certified Tester Foundation Level; Six Sigma Green and Yellow Belt (University of Georgia); Agile with Atlassian Jira (Atlassian University); AWS Fundamentals and DevOps on AWS (Amazon); IBM Data Analyst (IBM); Google Project Management (Google); Version Control with Git (Atlassian).",
+    "Credentials: Professional Scrum Master I (Scrum.org); ISTQB Certified Tester Foundation Level; Google Project Management (Google); Agile with Atlassian Jira (Atlassian University); Six Sigma Green and Yellow Belt (University of Georgia); AWS Fundamentals and DevOps on AWS (Amazon); IBM Data Analyst (IBM); Version Control with Git (Atlassian).",
     body);
 }
 
