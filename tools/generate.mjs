@@ -146,15 +146,15 @@ ${sheet(t, W, H)}
 </g>
 <text class="serif up" ${delay(0.15)} x="80" y="158" font-size="76" font-weight="700" letter-spacing="-1.5" fill="${t.ink}">Dhaval Vaghela</text>
 ${pen(penUnderline(354, 668, 178, 7), t, 3.2, 0.9, 0.8)}
-<text class="serif up" ${delay(0.35)} x="84" y="232" font-size="30" font-style="italic" fill="${t.ink}">QA Manager &amp; Certified Scrum Master</text>
+<text class="serif up" ${delay(0.35)} x="84" y="232" font-size="30" font-style="italic" fill="${t.ink}">QA Manager, Scrum Master &amp; Product Builder</text>
 <text class="sans up" ${delay(0.5)} x="84" y="280" font-size="18" fill="${t.muted}">I lead QA teams that ship on time, with zero critical production</text>
-<text class="sans up" ${delay(0.55)} x="84" y="306" font-size="18" fill="${t.muted}">defects for 18+ months, and I bring AI into the testing loop.</text>
+<text class="sans up" ${delay(0.55)} x="84" y="306" font-size="18" fill="${t.muted}">defects for 18+ months. I bring AI into testing, and I built Sparrow.</text>
 <line x1="84" y1="346" x2="${W - 40}" y2="346" stroke="${t.rule}"/>
 ${checkEls}
 ${seal(t, scx, scy, 96, "QUALITY ASSURED · REVIEWED · TESTED · SIGNED OFF · ", 0.6)}
 <text class="mono fade" ${delay(1.8)} x="${W - 40}" y="438" text-anchor="end" font-size="12" letter-spacing="1.5" fill="${t.faint}">STATUS: <tspan fill="${t.tick}" font-weight="700">APPROVED</tspan><tspan class="blink" fill="${t.pen}"> ▍</tspan></text>`;
   write(`hero-${theme}.svg`, W, H,
-    "Dhaval Vaghela — QA Manager & Certified Scrum Master. I lead QA teams that ship on time, with zero critical production defects for 18+ months, and I bring AI into the testing loop. 9+ years in QA, 20+ member QA team led, ISTQB CTFL and PSM I.",
+    "Dhaval Vaghela — QA Manager, Scrum Master & Product Builder. I lead QA teams that ship on time, with zero critical production defects for 18+ months. I bring AI into testing, and I built Sparrow. 9+ years in QA, 20+ member QA team led, ISTQB CTFL and PSM I.",
     body, sealCss(scx, scy));
 }
 
@@ -386,6 +386,7 @@ function toolkit(theme) {
     ["Testing", ["Functional", "Regression", "Integration", "UAT", "Exploratory", "Risk-based", "End-to-end"]],
     ["Test management", ["Jira", "Confluence", "TestRail", "TestMo", "HP ALM", "Bugzilla", "Mantis", "Miro"]],
     ["Leadership & Agile", ["QA strategy", "Quality KPIs", "Mentoring", "Root cause analysis", "Scrum (PSM I)"]],
+    ["Product", ["Product strategy", "Roadmapping", "Pricing", "Go-to-market", "Chrome Web Store launch"]],
     ["Compliance", ["ISO 9001", "ISO 27001", "AS9100", "HIPAA"]],
   ];
   const X0 = 300, X1 = W - 44, CH = 30, GAP = 8, CW = 7.6; // mono 13px ≈ 7.2px per glyph; padded estimate
@@ -412,11 +413,11 @@ ${gi < groups.length - 1 ? `<line x1="44" y1="${y + rowH - 14}" x2="${W - 44}" y
   const H = y + 12;
   const body = `
 ${sheet(t, W, H, false)}
-${sheetHead(t, W, "TOOLKIT  ·  SPECIFICATION", "6 AREAS  ·  35 TOOLS & PRACTICES")}
+${sheetHead(t, W, "TOOLKIT  ·  SPECIFICATION", `${groups.length} AREAS  ·  ${groups.reduce((n, g) => n + g[1].length, 0)} TOOLS & PRACTICES`)}
 ${rows}
 ${pen(penCircle(playwright[0], playwright[1], playwright[2], 22, 41), t, 2.4, 1.1, 0.8)}`;
   write(`toolkit-${theme}.svg`, W, H,
-    "Toolkit. Automation & API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership & Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Compliance: ISO 9001, ISO 27001, AS9100, HIPAA.",
+    "Toolkit. Automation & API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership & Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Product: product strategy, roadmapping, pricing, go-to-market, Chrome Web Store launch. Compliance: ISO 9001, ISO 27001, AS9100, HIPAA.",
     body);
 }
 
@@ -467,6 +468,53 @@ ${pen(penCircle(W - 138, 98, 92, 40, 51), t, 2.6, 0.9, 0.9)}`;
   write(`education-${theme}.svg`, W, H, "Education: B.E. Electrical, Gujarat Technological University, Ahmedabad, India, 2015.", body);
 }
 
+// ── 10. PRODUCT: Sparrow ─────────────────────────────────────────────────
+function product(theme) {
+  const t = THEMES[theme], W = 1000, H = 340;
+  const chips = ["Basic", "Pro", "Excel · CSV · Testmo", "Playwright"];
+  let cx = 44;
+  const chipEls = chips.map((c, i) => {
+    const w = Math.round(c.length * 7.6 + 26), x = cx; cx += w + 8;
+    return `<g class="up" ${delay(0.45 + i * 0.08)}><rect x="${x}" y="262" width="${w}" height="30" rx="6" fill="none" stroke="${t.rule}" stroke-width="1.4"/>
+<text x="${x + w / 2}" y="282" text-anchor="middle" class="mono" font-size="13" fill="${t.ink}">${esc(c)}</text></g>`;
+  }).join("");
+  const steps = [
+    ["Navigate to “Shop Demo”", "URL"],
+    ["Enter “qa@x.com” in Email", "95"],
+    ["Select “USA” from Country", "90"],
+    ["Click “Place order”", "95"],
+  ];
+  const PX = 560, PY = 88, PW = W - 44 - PX, PH = 216;
+  const rows = steps.map(([step, score], i) => {
+    const y = PY + 72 + i * 36;
+    return `<g class="up" ${delay(0.5 + i * 0.14)}>
+  <circle cx="${PX + 30}" cy="${y - 5}" r="11" fill="${t.sheet}" stroke="${t.rule}" stroke-width="1.6"/>
+  <text x="${PX + 30}" y="${y - 0.5}" text-anchor="middle" class="mono" font-size="11.5" fill="${t.muted}">${i + 1}</text>
+  <text x="${PX + 54}" y="${y}" class="sans" font-size="15" fill="${t.ink}">${esc(step)}</text>
+  <rect x="${PX + PW - 62}" y="${y - 17}" width="44" height="22" rx="5" fill="none" stroke="${t.tick}" stroke-width="1.3"/>
+  <text x="${PX + PW - 40}" y="${y - 1.5}" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="${t.tick}">${score}</text>
+</g>`;
+  }).join("");
+  const body = `
+${sheet(t, W, H, false)}
+${sheetHead(t, W, "PRODUCT  ·  BROWSER EXTENSION", "V3.0.0  ·  CHROME WEB STORE")}
+<text class="serif up" ${delay(0.1)} x="42" y="138" font-size="56" font-weight="700" letter-spacing="-1.2" fill="${t.ink}">Sparrow</text>
+${pen(penUnderline(46, 250, 156, 17), t, 3, 0.8, 0.7)}
+<text class="mono fade" ${delay(0.2)} x="46" y="186" font-size="12" letter-spacing="1.6" fill="${t.faint}">SPARROW’S TESTCASE RECORDER</text>
+<text class="sans up" ${delay(0.3)} x="44" y="220" font-size="16.5" fill="${t.muted}">Turns manual testing into ready test cases</text>
+<text class="sans up" ${delay(0.35)} x="44" y="243" font-size="16.5" fill="${t.muted}">and self-healing Playwright scripts.</text>
+${chipEls}
+<rect class="fade" ${delay(0.3)} x="${PX}" y="${PY}" width="${PW}" height="${PH}" rx="10" fill="none" stroke="${t.border}" stroke-width="1.4"/>
+<text class="mono fade" ${delay(0.35)} x="${PX + 20}" y="${PY + 30}" font-size="12" letter-spacing="1.4" fill="${t.faint}">SHOP FLOW  ·  4 STEPS</text>
+<text class="mono fade" ${delay(0.35)} x="${PX + PW - 18}" y="${PY + 30}" text-anchor="end" font-size="11" letter-spacing="1.2" fill="${t.faint}">LOCATOR SCORE</text>
+<line x1="${PX}" y1="${PY + 44}" x2="${PX + PW}" y2="${PY + 44}" stroke="${t.rule}"/>
+${rows}
+<text class="mono fade" ${delay(1.2)} x="${W - 44}" y="${H - 18}" text-anchor="end" font-size="12" letter-spacing="1.5" fill="${t.faint}">STATUS: <tspan fill="${t.tick}" font-weight="700">APPROVED</tspan></text>`;
+  write(`product-sparrow-${theme}.svg`, W, H,
+    "Product: Sparrow, a browser extension I designed, built and launched. It turns manual testing into ready test cases and self-healing Playwright scripts. Basic and Pro plans; exports to Excel, CSV, Testmo and Playwright. Version 3.0.0, approved on the Chrome Web Store.",
+    body);
+}
+
 for (const theme of Object.keys(THEMES)) {
   experience(theme);
   aiLoop(theme);
@@ -478,4 +526,5 @@ for (const theme of Object.keys(THEMES)) {
   projectCard(theme, "garden");
   impact(theme);
   signoff(theme);
+  product(theme);
 }

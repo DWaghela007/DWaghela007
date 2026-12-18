@@ -1,9 +1,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <img src="./assets/hero-light.svg" width="100%" alt="Dhaval Vaghela — QA Manager & Certified Scrum Master. I lead QA teams that ship on time, with zero critical production defects for 18+ months, and I bring AI into the testing loop. 9+ years in QA, 20+ member QA team led, ISTQB CTFL and PSM I." />
+  <img src="./assets/hero-light.svg" width="100%" alt="Dhaval Vaghela — QA Manager, Scrum Master & Product Builder. I lead QA teams that ship on time, with zero critical production defects for 18+ months. I bring AI into testing, and I built Sparrow. 9+ years in QA, 20+ member QA team led, ISTQB CTFL and PSM I." />
 </picture>
 
 <p align="center">
+  <a href="#product"><b>Product</b></a> &nbsp;·&nbsp;
   <a href="#proof-of-work"><b>Proof of work</b></a> &nbsp;·&nbsp;
   <a href="#impact">Impact</a> &nbsp;·&nbsp;
   <a href="#experience">Experience</a> &nbsp;·&nbsp;
@@ -12,6 +13,15 @@
   <a href="#credentials">Credentials</a> &nbsp;·&nbsp;
   <a href="#education">Education</a>
 </p>
+
+## Product
+
+<a href="https://chromewebstore.google.com/detail/ebhjmcpnmpepcjjgglmkpidjmcanfgon"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/product-sparrow-dark.svg" />
+  <img src="./assets/product-sparrow-light.svg" width="100%" alt="Product: Sparrow, a browser extension I designed, built and launched. It turns manual testing into ready test cases and self-healing Playwright scripts. Basic and Pro plans; exports to Excel, CSV, Testmo and Playwright. Version 3.0.0, approved on the Chrome Web Store." />
+</picture></a>
+
+**Sparrow** is the test-case recorder I wanted my own team to have, so I designed, built and launched it. It records manual testing as ready test cases (Excel, CSV, Testmo, HTML report), and on the Pro plan as Playwright scripts with locators scored 0–100, verified fallbacks and a healing report. The product calls: plans split by persona (manual tester vs automation engineer), privacy-first offline licensing so nothing leaves the browser, a Chrome-first rollout, and a phased roadmap. **[View on the Chrome Web Store](https://chromewebstore.google.com/detail/ebhjmcpnmpepcjjgglmkpidjmcanfgon)** · access is by license key.
 
 ## Proof of work
 
@@ -96,7 +106,7 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg" />
-  <img src="./assets/toolkit-light.svg" width="100%" alt="Toolkit. Automation and API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership and Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Compliance: ISO 9001, ISO 27001, AS9100, HIPAA." />
+  <img src="./assets/toolkit-light.svg" width="100%" alt="Toolkit. Automation and API: Playwright, TypeScript, Postman, Swagger, GitLab CI/CD, SQL. AI-augmented testing: GitHub Copilot, ChatGPT, Claude AI, Rovo, Kimi AI. Testing: functional, regression, integration, UAT, exploratory, risk-based, end-to-end. Test management: Jira, Confluence, TestRail, TestMo, HP ALM, Bugzilla, Mantis, Miro. Leadership and Agile: QA strategy, quality KPIs, mentoring, root cause analysis, Scrum (PSM I). Product: product strategy, roadmapping, pricing, go-to-market, Chrome Web Store launch. Compliance: ISO 9001, ISO 27001, AS9100, HIPAA." />
 </picture>
 
 ## Credentials
@@ -122,6 +132,7 @@ The framework README explains how I root-caused WebKit flakiness instead of hidi
 **Testing:** Functional · Regression · Integration · UAT · Exploratory · Risk-based · End-to-end<br />
 **Test management:** Jira · Confluence · TestRail · TestMo · HP ALM · Bugzilla · Mantis · Miro<br />
 **Leadership & Agile:** QA strategy · Quality KPIs · Team mentoring · Root cause analysis · Scrum (PSM I)<br />
+**Product:** Product strategy · Roadmapping · Pricing · Go-to-market · Chrome Web Store launch<br />
 **Compliance:** ISO 9001 · ISO 27001 · AS9100 · HIPAA
 
 **Certifications:** Professional Scrum Master I (Scrum.org) · ISTQB® Certified Tester Foundation Level · Six Sigma Green & Yellow Belt (University of Georgia) · Agile with Atlassian Jira (Atlassian University) · AWS Fundamentals & DevOps on AWS (Amazon) · IBM Data Analyst (IBM) · Google Project Management (Google) · Version Control with Git (Atlassian)
